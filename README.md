@@ -51,12 +51,14 @@ Then launch Factorio, open Mods, enable "Go Gopher", and load or start a game.
 
 ### Tooling
 
-Install via your package manager of choice. For example, on macOS with Homebrew:
+Install Go, jq, and [mise](https://mise.jdx.dev). Then install the linters and
+Lua tools that `mise.toml` pins, as CI does:
 
 ```bash
-brew install go jq golangci-lint busted luarocks luacheck markdownlint-cli2
-luarocks install --local luacov
+mise install
 ```
+
+Prefix the commands below with `mise exec --` when mise is not activated.
 
 ### Sprite pipeline
 
