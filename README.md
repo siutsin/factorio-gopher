@@ -126,3 +126,5 @@ Knight gopher sprites are based on artwork by Egon Elbre, from
 released under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
 (public domain). They appear only with mech armour from the Space Age
 expansion.
+<!-- a -->
+<!-- b -->
