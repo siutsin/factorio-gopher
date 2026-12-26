@@ -23,36 +23,14 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Lint Markdown
-        uses: DavidAnson/markdownlint-cli2-action@3ce8f712b5d8f31acd8e201be6d97e3d2bb23eb7 # v25.1.0
-        with:
-          globs: "**/*.md"
-
       - name: Set up Go
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
         with:
           go-version-file: go.mod
           cache: false
 
-      - name: Install golangci-lint
-        run: |
-          curl -sSfL https://raw.githubusercontent.com/golangci/golangci-lint/HEAD/install.sh \
-            | sh -s -- -b "$(go env GOPATH)/bin"
-          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
-
-      - name: Set up Lua
-        uses: leafo/gh-actions-lua@32909a2dea0a48c433aec79e7fcd31b4cd55800f # v13
-        with:
-          luaVersion: "5.4"
-
-      - name: Set up LuaRocks
-        uses: leafo/gh-actions-luarocks@1c4a92caecc8f6850f673cbadfd57b3e555417ce # v6
-
-      - name: Install Lua tools
-        run: |
-          luarocks install busted
-          luarocks install luacheck
-          luarocks install luacov
+      - name: Set up development tools
+        uses: siutsin/actions/setup-mise@3e28fe5bcc4dee7f8c1f885f2644113b968c03e21ccd9b69c86c2534572d6c5a # setup-mise/v1.1.0
 
       - name: Validate tag and commit
         shell: bash
@@ -74,10 +52,10 @@ jobs:
           fi
 
       - name: Run linters
-        run: make lint-lua lint-go
+        run: mise exec -- make lint
 
       - name: Run tests
-        run: make test
+        run: mise exec -- make test
 
       - name: Build sprite sheets
         run: make build

@@ -8,24 +8,18 @@ on:
     branches:
       - "**"
 
-permissions: { }
+permissions: {}
 
 concurrency:
   group: zizmor-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  zizmor:
-    name: Analyze workflows
+  zizmor-scan:
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       security-events: write # Upload the SARIF report to code scanning.
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          persist-credentials: false
-
-      - name: Run zizmor
-        uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
-
+      - name: Scan workflows
+        uses: siutsin/actions/zizmor-scan@24ba9d77cc5945b3f521a4b7f70f393528cc489e2b6243e8bf9a25ff1719a91e # zizmor-scan/v1.2.0

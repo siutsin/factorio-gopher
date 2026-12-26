@@ -1,0 +1,19 @@
+[tools]
+golangci-lint = "2.16.0"
+# Luacheck 1.2 fails to load under Lua 5.5; keep its runtime on Lua 5.4.
+lua = "5.4.8"
+node = "26.15.1"
+"npm:markdownlint-cli2" = "0.25.0"
+
+[env]
+_.path = "{{config_root}}/build/tools/lua/bin"
+
+[hooks]
+postinstall = '''
+for rock in "busted 2.3.0-1" "luacheck 1.2.0-1" "luacov 0.17.0-1"; do
+  luarocks \
+    --lua-dir "$(mise where lua)" \
+    --tree "$MISE_PROJECT_ROOT/build/tools/lua" \
+    install $rock
+done
+'''

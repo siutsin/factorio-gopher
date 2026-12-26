@@ -11,11 +11,15 @@
   minimumReleaseAge: '7 days',
   packageRules: [
     {
-      description: 'Zizmor action pins its container internally',
-      matchManagers: ['github-actions'],
-      matchDepTypes: ['uses-with'],
-      matchPackageNames: ['ghcr.io/zizmorcore/zizmor'],
-      pinDigests: false,
+      description: 'Each shared action has its own tags, such as setup-mise/v1.0.0.',
+      matchPackageNames: ['siutsin/actions'],
+      versioning: 'regex:^(?<compatibility>.+)/v(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)$',
+    },
+    {
+      description: 'Keep Lua below 5.5 while Luacheck requires Lua 5.4',
+      matchManagers: ['mise'],
+      matchDepNames: ['lua'],
+      allowedVersions: '<5.5',
     },
   ],
   rebaseWhen: "behind-base-branch",
